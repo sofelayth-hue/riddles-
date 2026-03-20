@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الحزورات للهاتف</title>
+    <style>
+        body { background: #121212; color: #00ffcc; text-align: center; font-family: sans-serif; padding-top: 50px; }
+        .mode-card { border: 2px solid #00ffcc; margin: 15px; padding: 20px; border-radius: 15px; background: #1e1e1e; }
+        button { background: #00ffcc; color: black; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; font-size: 18px; width: 80%; }
+    </style>
+</head>
+<body>
+
+    <h1>🧩 Pixel Quiz Modes</h1>
+
+    <div class="mode-card">
+        <h3>مود الذكاء (1000 سؤال)</h3>
+        <button onclick="startLogic()">ابدأ التحدي</button>
+    </div>
+
+    <div class="mode-card">
+        <h3>مود الحساب السريع (1000 سؤال)</h3>
+        <button onclick="startMath()">ابدأ التحدي</button>
+    </div>
+
+    <script>
+        // مود الحساب: يولد 1000 سؤال عشوائياً فوراً
+        function startMath() {
+            let score = 0;
+            for(let i=1; i<=1000; i++) {
+                let n1 = Math.floor(Math.random() * 20);
+                let n2 = Math.floor(Math.random() * 20);
+                let answer = prompt(`سؤال رقم ${i}:\nما هو حاصل جمع ${n1} + ${n2}؟`);
+                
+                if (answer === null) break; // لو ضغط إلغاء يخرج
+                if (parseInt(answer) === (n1 + n2)) {
+                    score++;
+                } else {
+                    alert("خطأ! توقفت عند السؤال " + i + ". نقاطك: " + score);
+                    return;
+                }
+            }
+            alert("مذهل! أكملت 1000 سؤال بنجاح!");
+        }
+
+        // مود الحزورات
+        function startLogic() {
+            let puzzles = [
+                {q: "ما هو الشيء الذي له أرجل ولكنه لا يمشي؟", a: "الطاولة"},
+                {q: "شيء تذبحه وتبكي عليه؟", a: "البصل"}
+                // يمكنك إضافة آلاف الأسئلة هنا بنفس الطريقة
+            ];
+            let score = 0;
+            for(let p of puzzles) {
+                let ans = prompt(p.q);
+                if (ans === p.a) score++;
+                else alert("خطأ! الإجابة هي: " + p.a);
+            }
+            alert("نقاطك في مود الحزورات: " + score);
+        }
+    </script>
+</body>
+</html>
+
